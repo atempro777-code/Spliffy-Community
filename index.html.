@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Подробный справочник правил анкет, заявок, отказов и апелляций Spliffyx Community Ultimate.">
+<title>Spliffyx Community Ultimate — центр правил</title>
+<style>
+:root{
+ --bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e4e8ef;
+ --accent:#315b91;--accent2:#5279a9;--soft:#edf3fa;--header:#111827;
+ --shadow:0 12px 35px rgba(20,35,55,.07);--good:#287653;--bad:#a34b43
+}
+body.dark{
+ --bg:#0d1420;--panel:#151f2e;--ink:#edf2f8;--muted:#a5b1c2;--line:#2b394c;
+ --accent:#8db6e8;--accent2:#b4d0f0;--soft:#202f43;--header:#080e18;
+ --shadow:0 12px 35px rgba(0,0,0,.2);--good:#7bc6a0;--bad:#e59a91
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;transition:background .2s,color .2s}
+button,input{font:inherit}
+a{color:var(--accent)}
+.hero{background:radial-gradient(ellipse at 85% 0%,#34577f 0,transparent 42%),var(--header);color:#fff;padding:35px 18px 30px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#b9c9df;font-weight:800}
+.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.12;letter-spacing:-.03em;margin:15px 0 10px}
+.hero p{max-width:720px;color:#d4deeb;margin:0}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.pill{border:1px solid #53677f;color:#e5edf7;border-radius:99px;padding:5px 11px;font-size:12px}
+.icon-btn{border:1px solid #52647a;background:#202d40;color:#fff;border-radius:11px;padding:9px 12px;cursor:pointer}
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toolbar-inner{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.search{position:relative;flex:1;min-width:120px}
+.search input{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:10px 13px 10px 38px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.search:before{content:"⌕";position:absolute;left:13px;top:2px;font-size:25px;color:var(--muted)}
+.action{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:9px 12px;cursor:pointer;font-weight:650;white-space:nowrap}
+.action:hover,.icon-btn:hover{filter:brightness(1.08)}
+.layout{max-width:1180px;margin:25px auto 55px;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+.sidebar{align-self:start;position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;margin:3px 8px 10px}
+.side-nav{display:grid;gap:4px}
+.side-nav a{text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:9px;font-size:14px;font-weight:650}
+.side-nav a:hover,.side-nav a.active{background:var(--soft);color:var(--accent)}
+.side-note{border-top:1px solid var(--line);margin-top:13px;padding:12px 8px 2px;color:var(--muted);font-size:12px}
+main{min-width:0}
+.notice{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px 17px;border-radius:12px;margin:0 0 18px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:17px 0;box-shadow:var(--shadow);scroll-margin-top:88px}
+section h2{font-size:clamp(21px,3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}
+h3{font-size:17px;margin:21px 0 7px}
+p{margin:8px 0}
+ul,ol{padding-left:23px;margin:9px 0}
+li{padding:3px 0}
+.tag{display:inline-flex;background:var(--soft);color:var(--accent);border-radius:30px;padding:4px 10px;font-size:11px;letter-spacing:.05em;font-weight:800;margin-bottom:10px}
+.example{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin:11px 0}
+.good{border-left:4px solid var(--good)}.bad{border-left:4px solid var(--bad)}
+.small{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.section-count{color:var(--muted);font-size:12px;white-space:nowrap}
+.empty{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.progress-wrap{height:4px;background:var(--line)}
+.progress{height:4px;width:0;background:var(--accent);transition:width .1s}
+.backtop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:22px;box-shadow:var(--shadow);cursor:pointer;display:none}
+footer{text-align:center;color:var(--muted);padding:28px 18px 42px}
+footer b{color:var(--ink)}
+mark{background:#ffe9a8;color:#352800;border-radius:3px;padding:0 2px}
+.hidden-by-search{display:none!important}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;overflow:hidden}
+ .side-nav{display:flex;overflow-x:auto;padding-bottom:3px}
+ .side-nav a{white-space:nowrap}
+ .side-note{display:none}
+}
+@media(max-width:560px){
+ .hero{padding-top:27px}.hero h1{font-size:32px}
+ .toolbar-inner{gap:7px}.action{padding:9px 10px;font-size:13px}
+ .layout{padding:0 12px;margin-top:15px}.wrap{padding:0 14px}
+ section{padding:18px;margin:13px 0}
+ .section-count{display:none}
+}
+@media print{
+ .toolbar,.sidebar,.backtop,.hero-top .icon-btn{display:none!important}
+ body{background:white;color:#111}.hero{background:white;color:#111;padding:10px 0}
+ .hero p,.brand{color:#333}.layout{display:block;margin:0;padding:0}
+ section{box-shadow:none;break-inside:avoid;border:1px solid #bbb}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress" id="readingProgress"></div></div>
+<header class="hero">
+ <div class="wrap">
+  <div class="hero-top">
+   <div class="brand">Community handbook · rules center</div>
+   <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему">☾ Тема</button>
+  </div>
+  <h1>Spliffyx Community<br>Ultimate</h1>
+  <p>Полный справочник правил анкет, заявок, отказов и апелляций. Всё необходимое для участников и администрации — в одном месте.</p>
+  <div class="hero-meta"><span class="pill">7 разделов</span><span class="pill">Только правила и инструкции</span><span class="pill">Без базы данных</span><span class="pill">Адаптация под телефон</span></div>
+ </div>
+</header>
+<div class="toolbar">
+ <div class="toolbar-inner">
+  <div class="search"><input id="siteSearch" type="search" placeholder="Поиск по правилам..." aria-label="Поиск по правилам"></div>
+  <button class="action" id="expandAll" type="button">Показать всё</button>
+  <button class="action" id="printPage" type="button">Печать</button>
+ </div>
+</div>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-title">Навигация</div>
+  <nav class="side-nav" id="sideNav" aria-label="Разделы сайта">
+   <a href="#general">01 · Общие правила</a>
+   <a href="#fill">02 · Заполнение</a>
+   <a href="#review">03 · Рассмотрение</a>
+   <a href="#refusal">04 · Отказ</a>
+   <a href="#appeal">05 · Апелляция</a>
+   <a href="#staff">06 · Администрация</a>
+   <a href="#faq">07 · Вопросы</a>
+  </nav>
+  <div class="side-note">Информационный сайт. Формы отправки анкет и апелляций намеренно отсутствуют.</div>
+ </aside>
+ <main id="content">
+
+ <div class="notice"><b>Важно:</b> этот сайт содержит только правила и инструкции. Здесь нет форм для заполнения, отправки анкет или подачи апелляций. Заявки подаются только через официальные каналы сообщества, указанные администрацией.</div>
+
+ <section id="general">
+  <span class="tag">Раздел 01</span><h2>Общие правила анкет</h2>
+  <p>Анкета — это обращение участника, по которому администрация оценивает соответствие установленным требованиям. Заполняйте её самостоятельно, внимательно и честно.</p>
+  <ul>
+   <li>Перед заполнением прочитайте все вопросы и требования к выбранной должности или заявке.</li>
+   <li>Указывайте достоверную информацию. Не придумывайте опыт, достижения, активность или рекомендации.</li>
+   <li>Отвечайте на каждый обязательный пункт. Если вопрос к вам не относится, напишите об этом прямо.</li>
+   <li>Пишите понятно, без намеренного флуда, оскорблений и бессмысленных ответов.</li>
+   <li>Не копируйте чужие анкеты и не выдавайте чужие ответы за свои.</li>
+   <li>Не оказывайте давление на проверяющих и не требуйте немедленного решения.</li>
+   <li>Не отправляйте одну и ту же анкету многократно, если проверка ещё не завершена.</li>
+  </ul>
+  <h3>Что запрещено</h3>
+  <ul>
+   <li>Ложные сведения и поддельные доказательства.</li>
+   <li>Оскорбления, угрозы и провокации в анкете или при её проверке.</li>
+   <li>Массовая отправка одинаковых заявок.</li>
+   <li>Попытки обойти отказ через другой аккаунт без разрешения администрации.</li>
+   <li>Изменение ответов после проверки без согласования с ответственным проверяющим.</li>
+  </ul>
+ </section>
+
+ <section id="fill">
+  <span class="tag">Раздел 02</span><h2>Как правильно заполнить анкету</h2>
+  <p>Используйте эту последовательность, чтобы не пропустить важные сведения.</p>
+  <ol>
+   <li><b>Прочитайте условия.</b> Убедитесь, что понимаете требования, обязанности и ограничения выбранной роли.</li>
+   <li><b>Представьтесь.</b> Укажите имя или игровой/сетевой псевдоним, который используется в сообществе.</li>
+   <li><b>Укажите возраст, если он запрашивается.</b> Не изменяйте его ради соответствия требованиям.</li>
+   <li><b>Опишите опыт.</b> Перечислите только реальные проекты, роли и обязанности, которые действительно выполняли.</li>
+   <li><b>Укажите доступность.</b> Напишите, когда обычно можете участвовать в работе сообщества. Не обещайте постоянное присутствие.</li>
+   <li><b>Ответьте на ситуационные вопросы.</b> Объясните, как поступили бы в конкретной ситуации и почему.</li>
+   <li><b>Проверьте текст.</b> Исправьте опечатки, убедитесь, что все пункты заполнены и ответы относятся к вопросам.</li>
+   <li><b>Отправьте заявку установленным способом.</b> Используйте только канал, который официально назвала администрация.</li>
+  </ol>
+  <h3>Как отвечать на вопросы</h3>
+  <ul>
+   <li>Отвечайте по существу, а не одним словом, если требуется объяснение.</li>
+   <li>Приводите короткий пример, когда вопрос касается опыта или поведения.</li>
+   <li>Разделяйте факты и личное мнение.</li>
+   <li>Если не знаете ответа, честно укажите это и объясните, как стали бы разбираться.</li>
+  </ul>
+  <div class="example good"><b>Хороший ответ:</b> «Сначала уточню обстоятельства, проверю сообщения и выслушаю обе стороны. После этого применю правила одинаково ко всем и объясню решение».</div>
+  <div class="example bad"><b>Плохой ответ:</b> «Буду делать как захочу» или «Накажу, потому что он мне не нравится».</div>
+  <h3>Перед отправкой проверьте</h3>
+  <ul>
+   <li>Все ли обязательные вопросы имеют ответы.</li>
+   <li>Нет ли противоречий между ответами.</li>
+   <li>Не указаны ли вымышленные сведения.</li>
+   <li>Понятно ли написано, что именно вы хотите получить.</li>
+  </ul>
+ </section>
+
+ <section id="review">
+  <span class="tag">Раздел 03</span><h2>Порядок рассмотрения анкеты</h2>
+  <ol>
+   <li><b>Получение.</b> Ответственный проверяющий принимает заявку в официальном канале.</li>
+   <li><b>Первичная проверка.</b> Проверяется полнота ответов, соблюдение формата и основных требований.</li>
+   <li><b>Подробная проверка.</b> Оцениваются достоверность сведений, понимание обязанностей и ответы на ситуационные вопросы.</li>
+   <li><b>Уточнение.</b> При необходимости проверяющий может попросить пояснить отдельный пункт.</li>
+   <li><b>Решение.</b> Анкета одобряется, возвращается на исправление или получает отказ.</li>
+   <li><b>Уведомление.</b> Участнику сообщают результат и, если возможно, причину решения.</li>
+  </ol>
+  <h3>Почему анкету могут вернуть</h3>
+  <ul>
+   <li>Пропущены обязательные вопросы.</li>
+   <li>Ответы слишком короткие или непонятные.</li>
+   <li>Есть ошибки в оформлении, которые мешают проверке.</li>
+   <li>Не хватает пояснений или подтверждения заявленного опыта.</li>
+   <li>Некоторые ответы противоречат друг другу.</li>
+  </ul>
+  <p><b>Возврат — не всегда отказ.</b> Обычно это возможность исправить недочёты. Внимательно прочитайте замечания и исправьте именно указанные пункты.</p>
+  <h3>Как исправить возвращённую анкету</h3>
+  <ol>
+   <li>Прочитайте все замечания проверяющего.</li>
+   <li>Составьте список пунктов, которые нужно исправить.</li>
+   <li>Перепишите только необходимые ответы, сохранив достоверность информации.</li>
+   <li>Проверьте анкету целиком, чтобы новые ответы не противоречили старым.</li>
+   <li>Отправьте исправленную версию тем способом, который указал проверяющий.</li>
+  </ol>
+ </section>
+
+ <section id="refusal">
+  <span class="tag">Раздел 04</span><h2>Отказ: причины и дальнейшие действия</h2>
+  <p>Отказ означает, что по итогам проверки заявка не одобрена. Это решение по конкретной заявке, а не повод для конфликтов или давления на администрацию.</p>
+  <h3>Возможные причины отказа</h3>
+  <ul>
+   <li>Несоответствие опубликованным требованиям.</li>
+   <li>Недостаточное понимание обязанностей и правил.</li>
+   <li>Недостоверная информация или несоответствие ответов фактам.</li>
+   <li>Неполная анкета, если обязательные сведения так и не были предоставлены.</li>
+   <li>Грубое нарушение правил во время рассмотрения.</li>
+   <li>Отсутствие свободных мест или временный набор закрыт.</li>
+   <li>Результаты проверки не подтверждают готовность к выбранной роли.</li>
+  </ul>
+  <h3>Что делать после отказа</h3>
+  <ol>
+   <li>Спокойно ознакомьтесь с указанной причиной.</li>
+   <li>Если причина непонятна, один раз вежливо попросите пояснение.</li>
+   <li>Оцените замечания и определите, что можно улучшить.</li>
+   <li>Если повторная подача разрешена, дождитесь указанного срока и подготовьте новую, самостоятельно заполненную анкету.</li>
+   <li>Если считаете, что решение принято с нарушением правил, используйте порядок апелляции.</li>
+  </ol>
+  <div class="notice"><b>Не делайте:</b> не спорьте с проверяющим в общем чате, не отправляйте десятки сообщений, не угрожайте и не создавайте новые аккаунты для обхода решения.</div>
+  <h3>Повторная подача</h3>
+  <p>Повторно подать анкету можно только если это разрешено правилами набора или сообщением администрации. Единого срока для всех заявок нет: ориентируйтесь на срок, указанный в решении. Если срок не указан, уточните его у ответственного администратора.</p>
+ </section>
+
+ <section id="appeal">
+  <span class="tag">Раздел 05</span><h2>Правила апелляции</h2>
+  <p>Апелляция — это просьба повторно проверить решение, если участник считает, что при рассмотрении допустили ошибку, не учли важные сведения или нарушили установленную процедуру.</p>
+  <h3>Когда можно подать апелляцию</h3>
+  <ul>
+   <li>В решении указана причина, которая не соответствует содержанию анкеты.</li>
+   <li>Проверяющий пропустил важную часть предоставленной информации.</li>
+   <li>При рассмотрении не соблюдались опубликованные правила.</li>
+   <li>Решение основано на неверных или неполных сведениях.</li>
+   <li>Есть конкретные факты, которые могут повлиять на результат.</li>
+  </ul>
+  <h3>Когда апелляция не является основанием для пересмотра</h3>
+  <ul>
+   <li>«Мне просто не понравился отказ» без объяснения ошибки.</li>
+   <li>Несогласие только потому, что другой участник получил одобрение.</li>
+   <li>Оскорбления, угрозы или давление на администрацию.</li>
+   <li>Повторение одного и того же обращения без новых доводов.</li>
+   <li>Попытка заставить администрацию изменить решение без фактов.</li>
+  </ul>
+  <h3>Структура грамотной апелляции</h3>
+  <ol>
+   <li><b>Тема обращения:</b> кратко укажите, какое решение просите пересмотреть.</li>
+   <li><b>Информация о заявке:</b> укажите дату или название заявки, если эти сведения доступны.</li>
+   <li><b>Причина несогласия:</b> конкретно объясните, с какой частью решения вы не согласны.</li>
+   <li><b>Доводы:</b> приведите факты и пояснения, а не предположения и оскорбления.</li>
+   <li><b>Подтверждения:</b> приложите относящиеся к делу материалы, если они есть и их разрешено передавать.</li>
+   <li><b>Просьба:</b> спокойно сформулируйте, чего ожидаете — повторной проверки или разъяснения.</li>
+  </ol>
+  <div class="example good"><b>Пример корректного обращения:</b><br>«Прошу повторно проверить решение по моей анкете. Я не согласен с замечанием о пропущенном пункте, поскольку ответ на него находится в соответствующем разделе. Прошу проверить этот момент и сообщить результат. Спасибо».</div>
+  <div class="example bad"><b>Некорректное обращение:</b><br>«Срочно одобрите меня, иначе я буду жаловаться на всех администраторов».</div>
+  <h3>Порядок рассмотрения апелляции</h3>
+  <ol>
+   <li>Обращение принимает уполномоченный администратор.</li>
+   <li>Проверяется, относится ли апелляция к конкретному решению и содержит ли доводы.</li>
+   <li>По возможности материалы рассматривает другой ответственный сотрудник, не участвовавший в первоначальной проверке.</li>
+   <li>Сравниваются первоначальная анкета, замечания и доводы участника.</li>
+   <li>Выносится итог: решение оставить без изменений, пересмотреть или запросить уточнение.</li>
+   <li>Участнику сообщают результат и краткое объяснение.</li>
+  </ol>
+  <p><b>Сроки:</b> точный срок подачи и рассмотрения апелляций устанавливается администрацией сообщества и должен быть опубликован отдельно. Если срок не указан, не считайте его автоматически установленным — уточните у ответственного лица.</p>
+ </section>
+
+ <section id="staff">
+  <span class="tag">Раздел 06</span><h2>Правила для проверяющих и администрации</h2>
+  <ul>
+   <li>Проверяйте анкеты по единым опубликованным критериям.</li>
+   <li>Не отдавайте предпочтение друзьям и не занижайте оценку из-за личного конфликта.</li>
+   <li>Не разглашайте личные сведения и содержание заявок посторонним.</li>
+   <li>При возврате перечисляйте конкретные пункты, которые нужно исправить.</li>
+   <li>При отказе по возможности указывайте понятную причину.</li>
+   <li>Не обещайте одобрение до завершения проверки.</li>
+   <li>Не изменяйте ответы участника от его имени.</li>
+   <li>Если проверяющий заинтересован в результате или имеет конфликт с заявителем, он должен передать проверку другому ответственному лицу.</li>
+   <li>Рассматривайте апелляции спокойно и без давления на заявителя.</li>
+  </ul>
+  <h3>Что недопустимо со стороны проверяющего</h3>
+  <ul>
+   <li>Отказывать без проверки по личной неприязни.</li>
+   <li>Высмеивать ответы или публично унижать заявителя.</li>
+   <li>Требовать не относящиеся к заявке личные сведения.</li>
+   <li>Распространять анкету или её материалы без разрешения.</li>
+   <li>Обещать результат в обмен на услуги, привилегии или подарки.</li>
+  </ul>
+ </section>
+
+ <section id="faq">
+  <span class="tag">Раздел 07</span><h2>Частые вопросы</h2>
+  <h3>Если анкету вернули, это отказ?</h3><p>Нет. Возврат обычно означает, что нужно исправить или дополнить отдельные ответы.</p>
+  <h3>Можно ли переписать всю анкету?</h3><p>Только если это разрешено правилами набора или проверяющий попросил отправить новую версию. Не меняйте уже проверяемую заявку самовольно.</p>
+  <h3>Можно ли подать апелляцию несколько раз?</h3><p>Повторное обращение имеет смысл только при наличии новых фактов, исправленных материалов или если правила сообщества прямо разрешают повторный пересмотр.</p>
+  <h3>Что делать, если проверяющий не отвечает?</h3><p>Подождите разумное время, установленное правилами сообщества. Затем один раз обратитесь к ответственному администратору через официальный канал.</p>
+  <h3>Гарантирует ли апелляция одобрение?</h3><p>Нет. Апелляция гарантирует только рассмотрение обращения по установленной процедуре, если оно соответствует правилам.</p>
+  <h3>Где узнать точные сроки?</h3><p>Точные сроки подачи, проверки, исправления и повторной заявки должны публиковаться администрацией в официальных объявлениях. Не используйте сроки из непроверенных сообщений.</p>
+ </section>
+ 
+
+  <div class="empty" id="emptyState">По вашему запросу ничего не найдено. Попробуйте другое слово.</div>
+ </main>
+</div>
+<footer>
+ <b>Spliffyx Community Ultimate</b><br>
+ <span class="small">Центр правил · Информационный справочник · Без форм отправки</span><br>
+ <span class="small">Локальная версия сайта. Настройки темы и поиска не требуют аккаунта.</span>
+</footer>
+<button class="backtop" id="backTop" type="button" aria-label="Наверх">↑</button>
+<script>
+(() => {
+ const body=document.body, themeBtn=document.getElementById('themeToggle');
+ const search=document.getElementById('siteSearch');
+ const sections=[...document.querySelectorAll('main section')];
+ const links=[...document.querySelectorAll('#sideNav a')];
+ const empty=document.getElementById('emptyState');
+ const progress=document.getElementById('readingProgress');
+ const backTop=document.getElementById('backTop');
+ let dark=false;
+ try{dark=localStorage.getItem('spliffyx-theme')==='dark'}catch(e){}
+ if(dark) body.classList.add('dark');
+ const updateThemeLabel=()=>themeBtn.textContent=body.classList.contains('dark')?'☀ Светлая':'☾ Тёмная';
+ updateThemeLabel();
+ themeBtn.addEventListener('click',()=>{
+   body.classList.toggle('dark');
+   try{localStorage.setItem('spliffyx-theme',body.classList.contains('dark')?'dark':'light')}catch(e){}
+   updateThemeLabel();
+ });
+ document.getElementById('printPage').addEventListener('click',()=>window.print());
+ document.getElementById('expandAll').addEventListener('click',()=>{
+   sections.forEach(s=>s.classList.remove('hidden-by-search'));
+   search.value='';
+   empty.style.display='none';
+   document.getElementById('expandAll').textContent='Показать всё';
+ });
+ function applySearch(){
+   const q=search.value.trim().toLocaleLowerCase('ru');
+   let visible=0;
+   sections.forEach(s=>{
+     const match=!q||s.innerText.toLocaleLowerCase('ru').includes(q);
+     s.classList.toggle('hidden-by-search',!match);
+     if(match) visible++;
+   });
+   empty.style.display=visible?'none':'block';
+ }
+ search.addEventListener('input',applySearch);
+ links.forEach(a=>a.addEventListener('click',()=>{
+   links.forEach(x=>x.classList.remove('active'));a.classList.add('active');
+ }));
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){
+       links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+     }
+   });
+ },{rootMargin:'-25% 0px -65% 0px'});
+ sections.forEach(s=>observer.observe(s));
+ function onScroll(){
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+   backTop.style.display=window.scrollY>450?'block':'none';
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ onScroll();
+ backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Spliffyx Community Ultimate — расширенный справочник правил анкет, заявок, отказов и апелляций.">
+<title>Spliffyx Community Ultimate — V 1 000 000</title>
+<style>
+:root{
+ --bg:#f2f5f9;--panel:#fff;--panel2:#f8fafc;--ink:#172235;--muted:#68778b;
+ --line:#e1e7ef;--accent:#315b91;--accent2:#5279a9;--soft:#eaf1f8;
+ --hero:#101827;--shadow:0 12px 34px rgba(20,36,58,.065);--good:#287653;--bad:#a34b43;
+ --radius:18px;--reader-size:16px
+}
+body.dark{
+ --bg:#0b1220;--panel:#131e2d;--panel2:#182537;--ink:#edf3fa;--muted:#a6b3c5;
+ --line:#2a3a50;--accent:#91b9e8;--accent2:#b8d1ef;--soft:#1d3048;
+ --hero:#080e18;--shadow:0 14px 36px rgba(0,0,0,.22);--good:#7bc6a0;--bad:#e59a91
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--reader-size)/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;transition:background .2s,color .2s}
+button,input{font:inherit}
+a{color:var(--accent)}
+.progress-track{height:3px;background:var(--line);position:fixed;top:0;left:0;right:0;z-index:100}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .1s}
+.hero{background:radial-gradient(ellipse at 82% 5%,rgba(75,111,153,.35),transparent 36%),var(--hero);color:#fff;padding:34px 18px 31px}
+.wrap{max-width:1220px;margin:auto;padding:0 18px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#b9c9df;font-weight:850}
+.hero h1{font-size:clamp(30px,5vw,51px);line-height:1.07;letter-spacing:-.045em;margin:16px 0 11px}
+.hero p{max-width:740px;color:#d4deeb;margin:0;font-size:16px}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero-badges span{border:1px solid #53677f;color:#e5edf7;border-radius:99px;padding:5px 11px;font-size:11px;font-weight:700}
+.icon-btn,.tool-btn,.action-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:9px 12px;cursor:pointer;font-weight:700}
+.hero .icon-btn{border-color:#52647a;background:#202d40;color:#fff}
+.toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toolbar-inner{max-width:1220px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:9px}
+.search{position:relative;flex:1;min-width:110px}
+.search input{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 13px 10px 39px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent)}
+.search:before{content:"⌕";position:absolute;left:13px;top:0;font-size:25px;color:var(--muted)}
+.action-btn:hover,.tool-btn:hover,.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.layout{max-width:1220px;margin:25px auto 55px;padding:0 18px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:22px}
+.sidebar{align-self:start;position:sticky;top:83px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.side-title{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:850;margin:3px 8px 11px}
+.side-nav{display:grid;gap:4px}
+.side-nav a{text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:10px;font-size:13px;font-weight:720;display:flex;gap:9px;align-items:center}
+.side-nav a:hover,.side-nav a.active{background:var(--soft);color:var(--accent)}
+.side-nav a.active:before{content:"";width:3px;height:18px;border-radius:4px;background:var(--accent)}
+.side-note{border-top:1px solid var(--line);margin-top:13px;padding:12px 8px 2px;color:var(--muted);font-size:11px}
+main{min-width:0;font-size:var(--reader-size)}
+.welcome-panel{background:linear-gradient(115deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:var(--shadow);margin-bottom:16px}
+.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:900;color:var(--accent)}
+.welcome-panel h2{font-size:clamp(24px,3vw,34px);margin:8px 0 5px;line-height:1.2}
+.welcome-panel p{max-width:620px;color:var(--muted);margin:0}
+.welcome-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.ghost-btn{display:inline-flex;align-items:center;gap:15px;text-decoration:none;border-radius:11px;padding:10px 14px;font-weight:800;font-size:13px}
+.primary-btn{background:var(--accent);color:white}
+.ghost-btn{border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer}
+.welcome-mark{flex:0 0 145px;text-align:center;color:var(--muted)}
+.mark-ring{width:112px;height:112px;margin:auto;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative;background:var(--soft)}
+.mark-ring:before,.mark-ring:after{content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:50%}
+.mark-ring:after{inset:20px}
+.mark-ring span{font-size:29px;font-weight:900;letter-spacing:-.08em;color:var(--accent)}
+.welcome-mark small{display:block;font-size:9px;letter-spacing:.2em;font-weight:850;margin-top:9px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center}
+.stat-icon{grid-row:span 2;color:var(--accent);font-size:19px}
+.stat-card b{font-size:16px;line-height:1.3}
+.stat-card span:last-child{font-size:11px;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.quick-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.quick-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.quick-card span{display:block;color:var(--accent);font-size:9px;letter-spacing:.14em;font-weight:900}
+.quick-card b{display:block;margin:7px 0 3px;font-size:14px}
+.quick-card small{color:var(--muted);font-size:11px}
+.reading-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:14px 0}
+.reading-tools b{display:block;font-size:13px}.reading-tools small{display:block;color:var(--muted);font-size:11px}
+.tool-buttons{display:flex;gap:6px;flex-wrap:wrap}.tool-btn{padding:7px 10px;font-size:12px}
+.notice{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px 17px;border-radius:12px;margin:0 0 18px}
+section:not(.welcome-panel){background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,3vw,25px);margin:17px 0;box-shadow:var(--shadow);scroll-margin-top:90px}
+section h2{font-size:clamp(21px,3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.025em}
+h3{font-size:17px;margin:21px 0 7px}
+p{margin:8px 0}
+ul,ol{padding-left:23px;margin:9px 0}
+li{padding:3px 0}
+.tag{display:inline-flex;background:var(--soft);color:var(--accent);border-radius:30px;padding:4px 10px;font-size:10px;letter-spacing:.06em;font-weight:900;margin-bottom:10px}
+.example{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin:11px 0}
+.good{border-left:4px solid var(--good)}.bad{border-left:4px solid var(--bad)}
+.small{color:var(--muted);font-size:12px}.saved-list{display:flex;flex-wrap:wrap;gap:8px}.saved-link{display:inline-block;text-decoration:none;background:var(--soft);color:var(--accent);border-radius:9px;padding:8px 11px;font-size:13px;font-weight:750}
+.section-tools{display:flex;gap:6px;align-items:center}
+.section-tools button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer}
+.section-tools button.saved{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.empty{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.hidden-by-search{display:none!important}
+.no-results{display:none}
+footer{text-align:center;color:var(--muted);padding:28px 18px 42px;font-size:12px}
+footer b{color:var(--ink)}
+.backtop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:22px;box-shadow:var(--shadow);cursor:pointer;display:none;z-index:40}
+mark{background:#ffe9a8;color:#352800;border-radius:3px;padding:0 2px}
+
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:13px;margin:12px 0}
+.staff-table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px;line-height:1.5}
+.staff-table th{background:var(--soft);color:var(--accent);text-align:left;font-size:11px;letter-spacing:.04em}
+.staff-table th,.staff-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.staff-table tbody tr:last-child td{border-bottom:0}
+.staff-table tbody tr:nth-child(even){background:var(--panel2)}
+.muted-cell{color:var(--muted);font-size:11px}
+.decision{font-size:19px;white-space:nowrap}
+.symbol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+.symbol-card{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:13px}
+.symbol-card b{display:block;color:var(--ink);font-size:14px}
+.symbol-card p{font-size:13px;color:var(--muted);margin:6px 0}
+.symbol-card small{font-size:11px;color:var(--accent);font-weight:650}
+@media(max-width:620px){.symbol-grid{grid-template-columns:1fr}}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.side-nav{display:flex;overflow-x:auto;padding-bottom:3px}.side-nav a{white-space:nowrap}.side-note{display:none}}
+@media(max-width:620px){
+ .hero{padding-top:27px}.hero h1{font-size:34px}.toolbar-inner{gap:6px}.action-btn{padding:9px;font-size:12px}
+ .layout{padding:0 12px;margin-top:14px}.wrap{padding:0 14px}
+ .welcome-mark{display:none}.stats-grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:1fr}
+ .reading-tools{align-items:flex-start;flex-direction:column}.tool-buttons{width:100%}
+}
+@media print{
+ .progress-track,.toolbar,.sidebar,.backtop,.hero-top .icon-btn,.welcome-actions,.reading-tools,.section-tools{display:none!important}
+ body{background:white;color:#111}.hero{background:white;color:#111;padding:10px 0}
+ .hero p,.brand{color:#333}.layout{display:block;margin:0;padding:0}
+ section{box-shadow:none!important;break-inside:avoid;border:1px solid #bbb}
+ .welcome-mark{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-fill" id="readingProgress"></div></div>
+<header class="hero">
+ <div class="wrap">
+  <div class="hero-top"><div class="brand">Spliffyx · Community handbook</div><button class="icon-btn" id="themeToggle" type="button">◐ Тема</button></div>
+  <h1>Spliffyx Community<br>Ultimate</h1>
+  <p>Максимально подробный центр правил анкет, заявок, отказов и апелляций. Единый справочник для участников и администрации.</p>
+  <div class="hero-badges"><span>V 1 000 000</span><span>8 разделов</span><span>Без регистрации</span><span>Офлайн после загрузки</span></div>
+ </div>
+</header>
+<div class="toolbar"><div class="toolbar-inner">
+ <div class="search"><input id="siteSearch" type="search" placeholder="Найти правило, причину или инструкцию…" aria-label="Поиск по правилам"></div>
+ <button class="action-btn" id="showAll" type="button">Все разделы</button>
+ <button class="action-btn" id="printPage" type="button">Печать</button>
+</div></div>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-title">Содержание справочника</div>
+  <nav class="side-nav" id="sideNav" aria-label="Разделы сайта">
+   <a href="#start">Обзор сайта</a>
+   <a href="#general">01 · Общие правила</a>
+   <a href="#fill">02 · Заполнение</a>
+   <a href="#review">03 · Рассмотрение</a>
+   <a href="#refusal">04 · Отказ</a>
+   <a href="#appeal">05 · Апелляция</a>
+   <a href="#staff">06 · Администрация</a>
+   <a href="#rank-changes">07 · Изменение рангов</a>
+   <a href="#faq">08 · Вопросы</a>
+   <a href="#saved">★ Избранные разделы</a>
+  </nav>
+  <div class="side-note">Все правила открыты для чтения. Сайт не собирает анкеты, обращения и личные данные.</div>
+ </aside>
+ <main id="content">
+
+<section class="welcome-panel" id="start">
+ <div class="welcome-copy">
+  <span class="eyebrow">ULTIMATE KNOWLEDGE BASE · V 1 000 000</span>
+  <h2>Центр правил сообщества</h2>
+  <p>Единое место, где собраны требования к анкетам, порядок проверки, причины отказа и правила апелляций.</p>
+  <div class="welcome-actions">
+   <a class="primary-btn" href="#general">Перейти к правилам <span>↗</span></a>
+   <button class="ghost-btn" id="continueReading" type="button">Продолжить чтение</button>
+  </div>
+ </div>
+ <div class="welcome-mark" aria-hidden="true"><div class="mark-ring"><span>SC</span></div><small>COMMUNITY<br>RULEBOOK</small></div>
+</section>
+<div class="stats-grid" aria-label="Состав справочника">
+ <div class="stat-card"><span class="stat-icon">▤</span><b>7</b><span>разделов правил</span></div>
+ <div class="stat-card"><span class="stat-icon">⌕</span><b>Поиск</b><span>по содержимому</span></div>
+ <div class="stat-card"><span class="stat-icon">◐</span><b>2 темы</b><span>светлая и тёмная</span></div>
+ <div class="stat-card"><span class="stat-icon">✓</span><b>Офлайн</b><span>без сервера и базы</span></div>
+</div>
+<div class="quick-grid">
+ <a href="#fill" class="quick-card"><span>01 / GUIDE</span><b>Заполнение анкеты</b><small>Пошаговые правила и примеры →</small></a>
+ <a href="#refusal" class="quick-card"><span>02 / DECISION</span><b>Причины отказа</b><small>Как понять решение и что дальше →</small></a>
+ <a href="#appeal" class="quick-card"><span>03 / REVIEW</span><b>Апелляция</b><small>Основания и порядок пересмотра →</small></a>
+</div>
+<div class="reading-tools">
+ <div><b>Инструменты справочника</b><small>Настрой отображение под себя. Все правила остаются доступными.</small></div>
+ <div class="tool-buttons">
+  <button class="tool-btn" id="fontDown" type="button" aria-label="Уменьшить шрифт">A−</button>
+  <button class="tool-btn" id="fontUp" type="button" aria-label="Увеличить шрифт">A+</button>
+  <button class="tool-btn" id="resetView" type="button">Сбросить вид</button>
+ </div>
+</div>
+
+
+ <div class="notice"><b>Важно:</b> этот сайт содержит только правила и инструкции. Здесь нет форм для заполнения, отправки анкет или подачи апелляций. Заявки подаются только через официальные каналы сообщества, указанные администрацией.</div>
+
+ <section id="general">
+  <span class="tag">Раздел 01</span><h2>Общие правила анкет</h2>
+  <p>Анкета — это обращение участника, по которому администрация оценивает соответствие установленным требованиям. Заполняйте её самостоятельно, внимательно и честно.</p>
+  <ul>
+   <li>Перед заполнением прочитайте все вопросы и требования к выбранной должности или заявке.</li>
+   <li>Указывайте достоверную информацию. Не придумывайте опыт, достижения, активность или рекомендации.</li>
+   <li>Отвечайте на каждый обязательный пункт. Если вопрос к вам не относится, напишите об этом прямо.</li>
+   <li>Пишите понятно, без намеренного флуда, оскорблений и бессмысленных ответов.</li>
+   <li>Не копируйте чужие анкеты и не выдавайте чужие ответы за свои.</li>
+   <li>Не оказывайте давление на проверяющих и не требуйте немедленного решения.</li>
+   <li>Не отправляйте одну и ту же анкету многократно, если проверка ещё не завершена.</li>
+  </ul>
+  <h3>Что запрещено</h3>
+  <ul>
+   <li>Ложные сведения и поддельные доказательства.</li>
+   <li>Оскорбления, угрозы и провокации в анкете или при её проверке.</li>
+   <li>Массовая отправка одинаковых заявок.</li>
+   <li>Попытки обойти отказ через другой аккаунт без разрешения администрации.</li>
+   <li>Изменение ответов после проверки без согласования с ответственным проверяющим.</li>
+  </ul>
+ </section>
+
+ <section id="fill">
+  <span class="tag">Раздел 02</span><h2>Как правильно заполнить анкету</h2>
+  <p>Используйте эту последовательность, чтобы не пропустить важные сведения.</p>
+  <ol>
+   <li><b>Прочитайте условия.</b> Убедитесь, что понимаете требования, обязанности и ограничения выбранной роли.</li>
+   <li><b>Представьтесь.</b> Укажите имя или игровой/сетевой псевдоним, который используется в сообществе.</li>
+   <li><b>Укажите возраст, если он запрашивается.</b> Не изменяйте его ради соответствия требованиям.</li>
+   <li><b>Опишите опыт.</b> Перечислите только реальные проекты, роли и обязанности, которые действительно выполняли.</li>
+   <li><b>Укажите доступность.</b> Напишите, когда обычно можете участвовать в работе сообщества. Не обещайте постоянное присутствие.</li>
+   <li><b>Ответьте на ситуационные вопросы.</b> Объясните, как поступили бы в конкретной ситуации и почему.</li>
+   <li><b>Проверьте текст.</b> Исправьте опечатки, убедитесь, что все пункты заполнены и ответы относятся к вопросам.</li>
+   <li><b>Отправьте заявку установленным способом.</b> Используйте только канал, который официально назвала администрация.</li>
+  </ol>
+  <h3>Как отвечать на вопросы</h3>
+  <ul>
+   <li>Отвечайте по существу, а не одним словом, если требуется объяснение.</li>
+   <li>Приводите короткий пример, когда вопрос касается опыта или поведения.</li>
+   <li>Разделяйте факты и личное мнение.</li>
+   <li>Если не знаете ответа, честно укажите это и объясните, как стали бы разбираться.</li>
+  </ul>
+  <div class="example good"><b>Хороший ответ:</b> «Сначала уточню обстоятельства, проверю сообщения и выслушаю обе стороны. После этого применю правила одинаково ко всем и объясню решение».</div>
+  <div class="example bad"><b>Плохой ответ:</b> «Буду делать как захочу» или «Накажу, потому что он мне не нравится».</div>
+  <h3>Перед отправкой проверьте</h3>
+  <ul>
+   <li>Все ли обязательные вопросы имеют ответы.</li>
+   <li>Нет ли противоречий между ответами.</li>
+   <li>Не указаны ли вымышленные сведения.</li>
+   <li>Понятно ли написано, что именно вы хотите получить.</li>
+  </ul>
+ </section>
+
+ <section id="review">
+  <span class="tag">Раздел 03</span><h2>Порядок рассмотрения анкеты</h2>
+  <ol>
+   <li><b>Получение.</b> Ответственный проверяющий принимает заявку в официальном канале.</li>
+   <li><b>Первичная проверка.</b> Проверяется полнота ответов, соблюдение формата и основных требований.</li>
+   <li><b>Подробная проверка.</b> Оцениваются достоверность сведений, понимание обязанностей и ответы на ситуационные вопросы.</li>
+   <li><b>Уточнение.</b> При необходимости проверяющий может попросить пояснить отдельный пункт.</li>
+   <li><b>Решение.</b> Анкета одобряется, возвращается на исправление или получает отказ.</li>
+   <li><b>Уведомление.</b> Участнику сообщают результат и, если возможно, причину решения.</li>
+  </ol>
+  <h3>Почему анкету могут вернуть</h3>
+  <ul>
+   <li>Пропущены обязательные вопросы.</li>
+   <li>Ответы слишком короткие или непонятные.</li>
+   <li>Есть ошибки в оформлении, которые мешают проверке.</li>
+   <li>Не хватает пояснений или подтверждения заявленного опыта.</li>
+   <li>Некоторые ответы противоречат друг другу.</li>
+  </ul>
+  <p><b>Возврат — не всегда отказ.</b> Обычно это возможность исправить недочёты. Внимательно прочитайте замечания и исправьте именно указанные пункты.</p>
+  <h3>Как исправить возвращённую анкету</h3>
+  <ol>
+   <li>Прочитайте все замечания проверяющего.</li>
+   <li>Составьте список пунктов, которые нужно исправить.</li>
+   <li>Перепишите только необходимые ответы, сохранив достоверность информации.</li>
+   <li>Проверьте анкету целиком, чтобы новые ответы не противоречили старым.</li>
+   <li>Отправьте исправленную версию тем способом, который указал проверяющий.</li>
+  </ol>
+ </section>
+
+ <section id="refusal">
+  <span class="tag">Раздел 04</span><h2>Отказ: причины и дальнейшие действия</h2>
+  <p>Отказ означает, что по итогам проверки заявка не одобрена. Это решение по конкретной заявке, а не повод для конфликтов или давления на администрацию.</p>
+  <h3>Возможные причины отказа</h3>
+  <ul>
+   <li>Несоответствие опубликованным требованиям.</li>
+   <li>Недостаточное понимание обязанностей и правил.</li>
+   <li>Недостоверная информация или несоответствие ответов фактам.</li>
+   <li>Неполная анкета, если обязательные сведения так и не были предоставлены.</li>
+   <li>Грубое нарушение правил во время рассмотрения.</li>
+   <li>Отсутствие свободных мест или временный набор закрыт.</li>
+   <li>Результаты проверки не подтверждают готовность к выбранной роли.</li>
+  </ul>
+  <h3>Что делать после отказа</h3>
+  <ol>
+   <li>Спокойно ознакомьтесь с указанной причиной.</li>
+   <li>Если причина непонятна, один раз вежливо попросите пояснение.</li>
+   <li>Оцените замечания и определите, что можно улучшить.</li>
+   <li>Если повторная подача разрешена, дождитесь указанного срока и подготовьте новую, самостоятельно заполненную анкету.</li>
+   <li>Если считаете, что решение принято с нарушением правил, используйте порядок апелляции.</li>
+  </ol>
+  <div class="notice"><b>Не делайте:</b> не спорьте с проверяющим в общем чате, не отправляйте десятки сообщений, не угрожайте и не создавайте новые аккаунты для обхода решения.</div>
+  <h3>Повторная подача</h3>
+  <p>Повторно подать анкету можно только если это разрешено правилами набора или сообщением администрации. Единого срока для всех заявок нет: ориентируйтесь на срок, указанный в решении. Если срок не указан, уточните его у ответственного администратора.</p>
+ </section>
+
+ <section id="appeal">
+  <span class="tag">Раздел 05</span><h2>Правила апелляции</h2>
+  <p>Апелляция — это просьба повторно проверить решение, если участник считает, что при рассмотрении допустили ошибку, не учли важные сведения или нарушили установленную процедуру.</p>
+  <h3>Когда можно подать апелляцию</h3>
+  <ul>
+   <li>В решении указана причина, которая не соответствует содержанию анкеты.</li>
+   <li>Проверяющий пропустил важную часть предоставленной информации.</li>
+   <li>При рассмотрении не соблюдались опубликованные правила.</li>
+   <li>Решение основано на неверных или неполных сведениях.</li>
+   <li>Есть конкретные факты, которые могут повлиять на результат.</li>
+  </ul>
+  <h3>Когда апелляция не является основанием для пересмотра</h3>
+  <ul>
+   <li>«Мне просто не понравился отказ» без объяснения ошибки.</li>
+   <li>Несогласие только потому, что другой участник получил одобрение.</li>
+   <li>Оскорбления, угрозы или давление на администрацию.</li>
+   <li>Повторение одного и того же обращения без новых доводов.</li>
+   <li>Попытка заставить администрацию изменить решение без фактов.</li>
+  </ul>
+  <h3>Структура грамотной апелляции</h3>
+  <ol>
+   <li><b>Тема обращения:</b> кратко укажите, какое решение просите пересмотреть.</li>
+   <li><b>Информация о заявке:</b> укажите дату или название заявки, если эти сведения доступны.</li>
+   <li><b>Причина несогласия:</b> конкретно объясните, с какой частью решения вы не согласны.</li>
+   <li><b>Доводы:</b> приведите факты и пояснения, а не предположения и оскорбления.</li>
+   <li><b>Подтверждения:</b> приложите относящиеся к делу материалы, если они есть и их разрешено передавать.</li>
+   <li><b>Просьба:</b> спокойно сформулируйте, чего ожидаете — повторной проверки или разъяснения.</li>
+  </ol>
+  <div class="example good"><b>Пример корректного обращения:</b><br>«Прошу повторно проверить решение по моей анкете. Я не согласен с замечанием о пропущенном пункте, поскольку ответ на него находится в соответствующем разделе. Прошу проверить этот момент и сообщить результат. Спасибо».</div>
+  <div class="example bad"><b>Некорректное обращение:</b><br>«Срочно одобрите меня, иначе я буду жаловаться на всех администраторов».</div>
+  <h3>Порядок рассмотрения апелляции</h3>
+  <ol>
+   <li>Обращение принимает уполномоченный администратор.</li>
+   <li>Проверяется, относится ли апелляция к конкретному решению и содержит ли доводы.</li>
+   <li>По возможности материалы рассматривает другой ответственный сотрудник, не участвовавший в первоначальной проверке.</li>
+   <li>Сравниваются первоначальная анкета, замечания и доводы участника.</li>
+   <li>Выносится итог: решение оставить без изменений, пересмотреть или запросить уточнение.</li>
+   <li>Участнику сообщают результат и краткое объяснение.</li>
+  </ol>
+  <p><b>Сроки:</b> точный срок подачи и рассмотрения апелляций устанавливается администрацией сообщества и должен быть опубликован отдельно. Если срок не указан, не считайте его автоматически установленным — уточните у ответственного лица.</p>
+ </section>
+
+ <section id="staff">
+  <span class="tag">Раздел 06</span><h2>Правила для проверяющих и администрации</h2>
+  <ul>
+   <li>Проверяйте анкеты по единым опубликованным критериям.</li>
+   <li>Не отдавайте предпочтение друзьям и не занижайте оценку из-за личного конфликта.</li>
+   <li>Не разглашайте личные сведения и содержание заявок посторонним.</li>
+   <li>При возврате перечисляйте конкретные пункты, которые нужно исправить.</li>
+   <li>При отказе по возможности указывайте понятную причину.</li>
+   <li>Не обещайте одобрение до завершения проверки.</li>
+   <li>Не изменяйте ответы участника от его имени.</li>
+   <li>Если проверяющий заинтересован в результате или имеет конфликт с заявителем, он должен передать проверку другому ответственному лицу.</li>
+   <li>Рассматривайте апелляции спокойно и без давления на заявителя.</li>
+  </ul>
+  <h3>Что недопустимо со стороны проверяющего</h3>
+  <ul>
+   <li>Отказывать без проверки по личной неприязни.</li>
+   <li>Высмеивать ответы или публично унижать заявителя.</li>
+   <li>Требовать не относящиеся к заявке личные сведения.</li>
+   <li>Распространять анкету или её материалы без разрешения.</li>
+   <li>Обещать результат в обмен на услуги, привилегии или подарки.</li>
+  </ul>
+ </section>
+
+ 
+  <section id="rank-changes" class="rank-section">
+   <span class="tag">SECTION 07 · STAFF RANK CONTROL</span>
+   <div class="section-head">
+    <h2>Правила изменения рангов модераторов и администрации</h2>
+   </div>
+   <p>В этом разделе фиксируются решения по каждому модератору, администратору и вице: повышение, понижение, изменение обязанностей, наблюдение, временная передышка или снятие. Все решения должны иметь понятное основание и комментарий.</p>
+
+
+   <h3>Как указывать @username и ник участника</h3>
+   <p>В столбце «Юзер / ник» указывайте публичный Telegram-юзернейм с символом <b>@</b>, а на следующей строке — отображаемый ник участника. Это два разных поля: юзернейм помогает найти аккаунт, а ник показывает, как участник подписан в Telegram.</p>
+   <div class="example good">
+    <b>Правильное оформление:</b><br>
+    <b>Юзер:</b> @alex_moder<br>
+    <b>Ник:</b> Алекс | Мл. модер
+   </div>
+   <div class="example">
+    <b>Если у участника нет username:</b><br>
+    <b>Юзер:</b> Не указан<br>
+    <b>Ник:</b> Алекс | Мл. модер<br>
+    <span class="small">Не придумывайте @username. Попросите участника сообщить его, если он необходим для идентификации.</span>
+   </div>
+   <div class="example">
+    <b>Пример заполненной строки таблицы:</b><br>
+    <b>Юзер / ник:</b> @alex_moder<br>
+    <b>Отображаемый ник:</b> Алекс<br>
+    <b>Текущий ранг:</b> Мл. модер · 1<br>
+    <b>Описание:</b> Регулярно выполняет обязанности, но иногда пропускает отчёты.<br>
+    <b>Комментарий:</b> Оставить текущий ранг и проверить выполнение отчётов в следующем периоде.<br>
+    <b>Итог:</b> 🔄 Без изменений · ⏳ Контроль сроков.
+   </div>
+   <p class="small">Для примеров на сайте используются условные аккаунты. Заменяйте их на реальные @username и ники только при ведении своей таблицы команды. Не публикуйте личные данные, которые не нужны для учёта рангов.</p>
+
+   <h3>Как выглядит итоговая таблица команды</h3>
+   <p>В таблицу добавляются все действующие модераторы и администраторы, а также участники, по которым принято решение об изменении ранга. Данные в примере ниже вымышленные — это шаблон оформления, а не список реальных сотрудников.</p>
+   <div class="table-wrap">
+    <table class="staff-table">
+     <thead><tr>
+      <th>@username / отображаемый ник</th><th>Текущий ранг</th><th>Описание</th><th>Комментарии</th><th>Итог</th>
+     </tr></thead>
+     <tbody>
+      <tr><td>@example_one<br><span class="muted-cell">Ник: Алекс</span></td><td>Мл. модер · 1</td><td>Стабильная активность, обязанности выполняются</td><td>Продолжать работу в обычном режиме</td><td><span class="decision">🔄</span></td></tr>
+      <tr><td>@example_two<br><span class="muted-cell">Ник: Сэм</span></td><td>Ст. модер · 2</td><td>Хорошая работа, готовность к большему объёму задач</td><td>Рассмотреть повышение после проверки</td><td><span class="decision">⬆️</span></td></tr>
+      <tr><td>@example_three<br><span class="muted-cell">Ник: Рэй</span></td><td>Админ · 3</td><td>Часть обязанностей регулярно пропускается</td><td>Назначить обязательные задачи и срок исправления</td><td><span class="decision">👁</span> <span class="decision">🟢</span></td></tr>
+      <tr><td>@example_four<br><span class="muted-cell">Ник: Кай</span></td><td>Мл. админ · 3</td><td>Не справляется с текущим объёмом обязанностей</td><td>Понизить до согласованного ранга</td><td><span class="decision">⬇️</span></td></tr>
+      <tr><td>@example_five<br><span class="muted-cell">Ник: Ника</span></td><td>Модератор · 1</td><td>Снятие с должности по итогам рассмотрения</td><td>Допустить повторную анкету, если это разрешено решением</td><td><span class="decision">❌</span> <span class="decision">↩️</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p class="small">Ранг в таблице указывается по внутренней шкале сообщества. Если в вашем проекте используется другая система рангов, применяйте её единообразно.</p>
+
+   <h3>Условные обозначения итогов</h3>
+   <div class="symbol-grid">
+    <div class="symbol-card"><b>⬇️ Понижение</b><p>Перевод на более низкий ранг из-за несоответствия требованиям текущей должности.</p><small>Пример: Ст. модер 2 → Мл. модер 1.</small></div>
+    <div class="symbol-card"><b>⬆️ Повышение</b><p>Перевод на следующий ранг после оценки активности, качества работы и выполнения обязанностей.</p><small>Пример: Мл. модер 1 → Ст. модер 2.</small></div>
+    <div class="symbol-card"><b>🔄 Без изменений</b><p>Ранг и должность остаются прежними. Повторная оценка может быть назначена позднее.</p><small>Пример: Админ 3 остаётся Админом 3.</small></div>
+    <div class="symbol-card"><b>❌ Снятие с должности</b><p>Полное снятие с текущей должности. В решении отдельно указывается, можно ли подать анкету повторно. При необходимости фиксируется ранг 0.</p><small>Пример: Модератор снят, ранг установлен 0; повторная анкета разрешена отдельно.</small></div>
+    <div class="symbol-card"><b>👁 Под наблюдением</b><p>Участник команды находится под дополнительным контролем на установленный период.</p><small>Пример: Проверка выполнения обязанностей в течение согласованного срока.</small></div>
+    <div class="symbol-card"><b>🔄 Смена обязанностей</b><p>Изменяется набор задач сотрудника без обязательного изменения его ранга.</p><small>Пример: Вместо проверки заявок сотрудник отвечает за порядок в чате.</small></div>
+    <div class="symbol-card"><b>📄 Дополнительные обязанности</b><p>К обычным задачам добавляются новые обязанности.</p><small>Пример: Дополнительно вести отчёт по активности.</small></div>
+    <div class="symbol-card"><b>🟢 Исправление и сохранение ранга</b><p>Сотруднику дают возможность исправить недочёты и сохранить текущий ранг либо восстановить его после выполнения условий.</p><small>Пример: Выполнить согласованный список задач и пройти повторную оценку.</small></div>
+    <div class="symbol-card"><b>🚫 Полное снятие без пересдачи</b><p>Снятие с должности модератора, администратора или вице без возможности повторной подачи анкеты. Причина должна быть зафиксирована.</p><small>Пример: В решении прямо указано, что повторный набор для этого сотрудника закрыт.</small></div>
+    <div class="symbol-card"><b>👁‍🗨 Обязательные обязанности</b><p>Назначение задач, которые сотрудник обязан выполнять в рамках своей должности.</p><small>Пример: Обязательная проверка обращений по графику.</small></div>
+    <div class="symbol-card"><b>👉 Убрать одну обязанность</b><p>Сотруднику разрешается отказаться от одной конкретной задачи, если она даётся ему особенно сложно. Остальные обязанности сохраняются.</p><small>Пример: Убрать ведение таблицы, оставив модерацию чата.</small></div>
+    <div class="symbol-card"><b>2️⃣ Увеличение ранга на несколько уровней</b><p>Отмечает переход через несколько ступеней, если такая процедура разрешена правилами команды и подтверждена оценкой.</p><small>Пример: Ранг 0 → ранг 3. Не означает автоматическое повышение без проверки.</small></div>
+    <div class="symbol-card"><b>🟢 Обязательно к чтению</b><p>Сотрудник должен ознакомиться с опубликованным документом или объявлением.</p><small>Пример: Ознакомиться с обновлённым регламентом до указанной даты.</small></div>
+    <div class="symbol-card"><b>⁉️ Дополнительные обязанности</b><p>Отметка о новых или временных задачах сверх основного списка.</p><small>Пример: Помочь провести проверку заявок в период набора.</small></div>
+    <div class="symbol-card"><b>↩️ Повторная анкета возможна</b><p>После снятия или перерыва разрешается повторно заполнить анкету на модератора или администратора, если выполнены условия решения.</p><small>Пример: Повторная подача после установленного срока и исправления замечаний.</small></div>
+    <div class="symbol-card"><b>⚙ Список пропускаемых обязанностей</b><p>Фиксируются задачи, которые сотрудник систематически забывает или не выполняет.</p><small>Пример: Не закрывает обращения, не сдаёт отчёт, пропускает дежурство.</small></div>
+    <div class="symbol-card"><b>⏳ Контроль времени</b><p>Отмечается контроль сроков, графика и своевременного выполнения задач.</p><small>Пример: Проверить, выполняются ли дежурства в согласованные часы.</small></div>
+    <div class="symbol-card"><b>🧹 Отдых от обязанностей</b><p>Разрешается временный отдых от части или всех задач на согласованный срок. Возможность зависит от вклада, обстоятельств и решения руководства.</p><small>Пример: Согласованный перерыв на неделю с датой возвращения.</small></div>
+    <div class="symbol-card"><b>🔧 Апелляция на понижение</b><p>Сотрудник может оспорить понижение, если считает, что решение основано на ошибке или неучтённых фактах.</p><small>Пример: Предоставить отчёт, подтверждающий выполнение спорной обязанности.</small></div>
+   </div>
+
+   <h3>Важные различия между похожими обозначениями</h3>
+   <ul>
+    <li><b>🔄 Без изменений</b> — ранг не меняется. <b>🔄 Смена обязанностей</b> — ранг тот же, но меняются задачи. Чтобы не путать эти значения, в таблице всегда добавляйте текстовое пояснение.</li>
+    <li><b>❌</b> означает снятие с должности, но само по себе не говорит, разрешена ли повторная анкета. Для запрета повторной подачи используйте <b>🚫</b>; для разрешения — <b>↩️</b>.</li>
+    <li><b>🟢</b> может означать возможность исправления и сохранения/возврата ранга либо отметку «обязательно к чтению». Поэтому рядом обязательно пишите полную формулировку.</li>
+    <li><b>⁉️ Дополнительные обязанности</b> — дополнительные задачи; <b>👁‍🗨 Обязательные обязанности</b> — задачи, которые необходимо выполнять.</li>
+   </ul>
+
+   <h3>Как оформлять решение по сотруднику</h3>
+   <ol>
+    <li>Указать юзернейм и ник сотрудника.</li>
+    <li>Записать текущий ранг и должность.</li>
+    <li>Кратко описать факты: что выполнено, что пропущено и за какой период.</li>
+    <li>Добавить комментарий с понятным объяснением решения.</li>
+    <li>Поставить подходящие обозначения и обязательно расшифровать их словами.</li>
+    <li>Если решение временное, указать срок проверки, дату следующей оценки и условия завершения.</li>
+    <li>Если сотрудник снят, отдельно указать: ранг 0 или иной статус, разрешена ли повторная анкета и на каких условиях.</li>
+   </ol>
+
+   <h3>Пример итоговой записи</h3>
+   <div class="example good">
+    <b>Юзер:</b> @example_user · <b>Ник:</b> Алекс<br>
+    <b>Ранг:</b> Мл. модер · 1<br>
+    <b>Описание:</b> Несколько раз пропущена проверка обращений, при этом остальные задачи выполняются стабильно.<br>
+    <b>Комментарий:</b> Назначить контроль выполнения обязанностей на согласованный срок. После проверки принять решение о сохранении ранга.<br>
+    <b>Итог:</b> 👁 Под наблюдением · 🟢 Возможность исправить недочёты и сохранить ранг · ⏳ Контроль сроков.
+   </div>
+   <div class="example">
+    <b>Пример снятия:</b><br>
+    <b>Юзер:</b> @example_user2 · <b>Ранг:</b> Админ · 3<br>
+    <b>Описание:</b> Принято решение о снятии с должности после рассмотрения нарушений обязанностей.<br>
+    <b>Комментарий:</b> Ранг установлен 0. Повторная анкета запрещена.<br>
+    <b>Итог:</b> ❌ Снятие · 🚫 Без повторной анкеты.
+   </div>
+
+   <h3>Правила справедливого изменения рангов</h3>
+   <ul>
+    <li>Нельзя повышать, понижать или снимать сотрудника только из-за личной неприязни.</li>
+    <li>Решение должно опираться на обязанности, факты, активность и заранее известные критерии.</li>
+    <li>Сотруднику следует сообщить причину изменения ранга и дать возможность ознакомиться с замечаниями.</li>
+    <li>Временные меры должны иметь срок или дату повторной оценки.</li>
+    <li>Нельзя ставить 🚫 и одновременно обещать ↩️. Если правила повторной подачи меняются, это должно быть оформлено новым решением.</li>
+    <li>Апелляция на понижение рассматривается по фактам; подача апелляции сама по себе не гарантирует возврат ранга.</li>
+   </ul>
+  </section>
+
+  <section id="faq">
+  <span class="tag">Раздел 08</span><h2>Частые вопросы</h2>
+  <h3>Если анкету вернули, это отказ?</h3><p>Нет. Возврат обычно означает, что нужно исправить или дополнить отдельные ответы.</p>
+  <h3>Можно ли переписать всю анкету?</h3><p>Только если это разрешено правилами набора или проверяющий попросил отправить новую версию. Не меняйте уже проверяемую заявку самовольно.</p>
+  <h3>Можно ли подать апелляцию несколько раз?</h3><p>Повторное обращение имеет смысл только при наличии новых фактов, исправленных материалов или если правила сообщества прямо разрешают повторный пересмотр.</p>
+  <h3>Что делать, если проверяющий не отвечает?</h3><p>Подождите разумное время, установленное правилами сообщества. Затем один раз обратитесь к ответственному администратору через официальный канал.</p>
+  <h3>Гарантирует ли апелляция одобрение?</h3><p>Нет. Апелляция гарантирует только рассмотрение обращения по установленной процедуре, если оно соответствует правилам.</p>
+  <h3>Где узнать точные сроки?</h3><p>Точные сроки подачи, проверки, исправления и повторной заявки должны публиковаться администрацией в официальных объявлениях. Не используйте сроки из непроверенных сообщений.</p>
+ </section>
+
+  <section id="saved" class="saved-section">
+   <span class="tag">PERSONAL VIEW</span><h2>Избранные разделы</h2>
+   <p class="small">Отмечай звёздочкой важные разделы. Избранное сохраняется только в этом браузере.</p>
+   <div id="savedList" class="saved-list">Пока нет избранных разделов.</div>
+  </section>
+  <div class="empty" id="emptyState">Ничего не найдено. Проверь запрос или попробуй другое слово.</div>
+ </main>
+</div>
+<footer><b>Spliffyx Community Ultimate · V 1 000 000</b><br>Информационный справочник · Без форм отправки · Без базы данных</footer>
+<button class="backtop" id="backTop" type="button" aria-label="Наверх">↑</button>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const body=document.body,themeBtn=$('themeToggle'),search=$('siteSearch');
+ const allSections=[...document.querySelectorAll('main section')];
+ const ruleSections=allSections.filter(s=>s.id!=='start'&&s.id!=='saved');
+ const links=[...document.querySelectorAll('#sideNav a')];
+ const empty=$('emptyState'),progress=$('readingProgress'),backTop=$('backTop');
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem('scu-saved')||'[]')}catch(e){}
+ let font=16;
+ try{font=Number(localStorage.getItem('scu-font')||16)}catch(e){}
+ if(!Number.isFinite(font)||font<14||font>21)font=16;
+ document.documentElement.style.setProperty('--reader-size',font+'px');
+ let dark=false;try{dark=localStorage.getItem('scu-theme')==='dark'}catch(e){}
+ if(dark)body.classList.add('dark');
+ const updateTheme=()=>themeBtn.textContent=body.classList.contains('dark')?'☀ Светлая тема':'◐ Тёмная тема';
+ updateTheme();
+ themeBtn.addEventListener('click',()=>{
+  body.classList.toggle('dark');
+  try{localStorage.setItem('scu-theme',body.classList.contains('dark')?'dark':'light')}catch(e){}
+  updateTheme();
+ });
+ $('printPage').addEventListener('click',()=>window.print());
+ $('showAll').addEventListener('click',()=>{
+  ruleSections.forEach(s=>s.classList.remove('hidden-by-search'));
+  search.value='';empty.style.display='none';
+ });
+ $('continueReading').addEventListener('click',()=>{
+  let target=ruleSections.find(s=>s.getBoundingClientRect().bottom>100);
+  (target||ruleSections[0]).scrollIntoView({behavior:'smooth'});
+ });
+ function setFont(n){
+  font=Math.max(14,Math.min(21,n));
+  document.documentElement.style.setProperty('--reader-size',font+'px');
+  try{localStorage.setItem('scu-font',font)}catch(e){}
+ }
+ $('fontDown').addEventListener('click',()=>setFont(font-1));
+ $('fontUp').addEventListener('click',()=>setFont(font+1));
+ $('resetView').addEventListener('click',()=>{setFont(16);body.classList.remove('dark');try{localStorage.setItem('scu-theme','light')}catch(e){}updateTheme()});
+ function renderSaved(){
+  const box=$('savedList');
+  const matches=saved.map(id=>ruleSections.find(s=>s.id===id)).filter(Boolean);
+  box.innerHTML='';
+  if(!matches.length){box.textContent='Пока нет избранных разделов.';return}
+  matches.forEach(s=>{
+   const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2')?.textContent||s.id;
+   a.className='saved-link';box.appendChild(a);
+  });
+ }
+ ruleSections.forEach(s=>{
+  const head=s.querySelector('h2');
+  if(!head)return;
+  const tools=document.createElement('div');tools.className='section-tools';
+  const btn=document.createElement('button');btn.type='button';btn.className='save-section';btn.textContent=saved.includes(s.id)?'★ В избранном':'☆ В избранное';
+  if(saved.includes(s.id))btn.classList.add('saved');
+  btn.addEventListener('click',()=>{
+   saved=saved.includes(s.id)?saved.filter(x=>x!==s.id):[...saved,s.id];
+   try{localStorage.setItem('scu-saved',JSON.stringify(saved))}catch(e){}
+   btn.classList.toggle('saved',saved.includes(s.id));
+   btn.textContent=saved.includes(s.id)?'★ В избранном':'☆ В избранное';
+   renderSaved();
+  });
+  tools.appendChild(btn);head.parentElement.classList.add('section-head');head.parentElement.appendChild(tools);
+ });
+ renderSaved();
+ function applySearch(){
+  const q=search.value.trim().toLocaleLowerCase('ru');let count=0;
+  ruleSections.forEach(s=>{
+   const ok=!q||s.innerText.toLocaleLowerCase('ru').includes(q);
+   s.classList.toggle('hidden-by-search',!ok);if(ok)count++;
+  });
+  empty.style.display=count?'none':'block';
+ }
+ search.addEventListener('input',applySearch);
+ search.addEventListener('keydown',e=>{if(e.key==='Escape'){search.value='';applySearch();search.blur();}});
+ links.forEach(a=>a.addEventListener('click',()=>{
+  links.forEach(x=>x.classList.remove('active'));a.classList.add('active');
+ }));
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));
+  }),{rootMargin:'-25% 0px -65% 0px'});
+  allSections.forEach(s=>observer.observe(s));
+ }
+ function onScroll(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?window.scrollY/max*100:0)+'%';
+  backTop.style.display=window.scrollY>420?'block':'none';
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
